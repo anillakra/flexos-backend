@@ -30,7 +30,20 @@ import hashlib, os, json, uuid, secrets, time, xml.etree.ElementTree as ET
 from xml.dom import minidom
 
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+CORS(app,
+     resources={r"/api/*": {"origins": "*"}},
+     supports_credentials=True,
+     allow_headers=["Content-Type","Authorization","X-API-Key","Accept","Origin","X-Requested-With"],
+     methods=["GET","POST","PUT","DELETE","OPTIONS","PATCH"],
+     expose_headers=["Content-Type","Authorization"])
+
+@app.after_request
+def after_request(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type,Authorization,X-API-Key,Accept,Origin,X-Requested-With"
+    response.headers["Access-Control-Allow-Methods"] = "GET,POST,PUT,DELETE,OPTIONS,PATCH"
+    response.headers["Access-Control-Max-Age"] = "86400"
+    return response
 
 app.config.update(
     SQLALCHEMY_DATABASE_URI=os.getenv("DATABASE_URL", "sqlite:///flexos_v2.db"),
