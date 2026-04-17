@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: flexos-v2-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: RAZORPAY_KEY_ID
+        value: ""
+      - key: RAZORPAY_KEY_SECRET
+        value: ""
+      - key: GUPSHUP_API_KEY
+        value: ""
+      - key: GUPSHUP_SOURCE
+        value: ""
+      - key: IRP_CLIENT_ID
+        value: ""
+      - key: KISI_API_KEY
+        value: ""
